@@ -1,0 +1,279 @@
+/* RESET & VARIÁVEIS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-dark: #0b0e14;
+  --bg-card: #121824;
+  --red-color: #ff3b30;
+  --green-color: #24d164;
+  --text-main: #ffffff;
+  --text-sub: #8a99ad;
+  --border-color: #1e293b;
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-sans: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND COM GRID DE PONTOS */
+.grid-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-family: var(--font-pixel);
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.btn-small {
+  background-color: var(--red-color);
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+/* HERO SECTION */
+.hero {
+  padding: 40px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.circles-vs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.circle.red { background-color: var(--red-color); box-shadow: 0 0 10px var(--red-color); }
+.circle.green { background-color: var(--green-color); box-shadow: 0 0 10px var(--green-color); }
+.vs { font-size: 0.75rem; color: var(--text-sub); font-weight: bold; }
+
+.pixel-title {
+  font-family: var(--font-pixel);
+  font-size: 2.2rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.num-red { color: var(--red-color); }
+.num-green { color: var(--green-color); }
+
+.subtitle {
+  color: var(--text-sub);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  max-width: 500px;
+}
+
+/* BOTÃO PRINCIPAL */
+.btn-main {
+  background-color: var(--red-color);
+  color: white;
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1rem;
+  box-shadow: 0 0 15px rgba(255, 59, 48, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: inline-block;
+}
+
+.btn-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(255, 59, 48, 0.6);
+}
+
+.play-icon { font-size: 0.8rem; margin-right: 6px; }
+
+/* MOCKUP DO JOGO */
+.game-preview-container {
+  margin-top: 50px;
+  width: 100%;
+  max-width: 650px;
+  background-color: #171d28;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.window-bar {
+  background-color: #0f141d;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.dots { display: flex; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot.red { background-color: #ff5f56; }
+.dot.yellow { background-color: #ffbd2e; }
+.dot.green { background-color: #27c93f; }
+
+.url {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  color: var(--text-sub);
+}
+
+.game-frame {
+  height: 320px;
+  background-color: #0d1117;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* ESTILO DA IMAGEM REAL DO JOGO */
+.game-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ajusta a imagem sem distorcer proporcionalmente */
+  display: block;
+}
+
+.scoreboard {
+  position: absolute;
+  top: 15px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 6px 16px;
+  border-radius: 4px;
+  font-family: var(--font-pixel);
+  font-size: 0.9rem;
+  z-index: 10;
+}
+
+/* SEÇÃO COMO JOGAR */
+.how-to-play, .choose-side, .cta-final {
+  padding: 80px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.pixel-subtitle {
+  font-family: var(--font-pixel);
+  font-size: 1.5rem;
+  margin-bottom: 50px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background-color: var(--bg-card);
+  padding: 30px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.card .icon { font-size: 1.5rem; margin-bottom: 10px; }
+.step-num { font-family: var(--font-pixel); font-size: 0.7rem; color: var(--text-sub); display: block; margin-bottom: 12px; }
+.card h3 { font-size: 1.1rem; margin-bottom: 10px; }
+.card p { color: var(--text-sub); font-size: 0.9rem; line-height: 1.4; }
+
+/* SEÇÃO ESCOLHA SEU LADO */
+.sides-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.side-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 40px 30px;
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: border-color 0.3s;
+}
+
+.side-card.red-side:hover { border-color: var(--red-color); }
+.side-card.green-side:hover { border-color: var(--green-color); }
+
+.player-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+}
+
+.red-avatar { background-color: var(--red-color); box-shadow: 0 0 15px var(--red-color); }
+.green-avatar { background-color: var(--green-color); box-shadow: 0 0 15px var(--green-color); }
+
+.side-card h3 { margin-bottom: 10px; }
+.side-card p { color: var(--text-sub); font-size: 0.85rem; }
+
+/* SEÇÃO CTA FINAL */
+.cta-final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tag-ready {
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  color: var(--text-sub);
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+}
+
+/* FOOTER */
+footer {
+  padding: 30px;
+  border-top: 1px solid var(--border-color);
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  color: var(--text-sub);
+}
